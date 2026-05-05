@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "shopify.theme-check-vscode",
+    "sissel.shopify-liquid",
+    "neilding.language-liquid",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint"
+  ]
+}
