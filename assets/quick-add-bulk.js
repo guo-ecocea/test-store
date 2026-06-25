@@ -82,7 +82,10 @@ if (!customElements.get('quick-add-bulk')) {
       onCartUpdate() {
         return new Promise((resolve, reject) => {
           fetch(`${this.getSectionsUrl()}?section_id=${this.closest('.collection').dataset.id}`)
-            .then((response) => response.text())
+            .then((response) => {
+              if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+              return response.text();
+            })
             .then((responseText) => {
               const html = new DOMParser().parseFromString(responseText, 'text/html');
               const sourceQty = html.querySelector(
@@ -112,6 +115,7 @@ if (!customElements.get('quick-add-bulk')) {
 
         fetch(`${routes.cart_update_url}`, { ...fetchConfig(), ...{ body } })
           .then((response) => {
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
             return response.text();
           })
           .then((state) => {
@@ -119,14 +123,8 @@ if (!customElements.get('quick-add-bulk')) {
             this.renderSections(parsedState, ids);
             publish(PUB_SUB_EVENTS.cartUpdate, { source: 'quick-add', cartData: parsedState });
           })
-          .catch(() => {
-            // Commented out for now and will be fixed when BE issue is done https://github.com/Shopify/shopify/issues/440605
-            // e.target.setCustomValidity(error);
-            // e.target.reportValidity();
-            // this.resetQuantityInput(ids[index]);
-            // this.selectProgressBar().classList.add('hidden');
-            // e.target.select();
-            // this.cleanErrorMessageOnType(e);
+          .catch((error) => {
+            console.error('Failed to update cart quantities:', error);
           })
           .finally(() => {
             this.selectProgressBar().classList.add('hidden');

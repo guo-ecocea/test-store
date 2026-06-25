@@ -26,7 +26,10 @@ if (!customElements.get('quick-add-modal')) {
         opener.querySelector('.loading__spinner').classList.remove('hidden');
 
         fetch(opener.getAttribute('data-product-url'))
-          .then((response) => response.text())
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+            return response.text();
+          })
           .then((responseText) => {
             const responseHTML = new DOMParser().parseFromString(responseText, 'text/html');
             const productElement = responseHTML.querySelector('product-info');
@@ -40,6 +43,9 @@ if (!customElements.get('quick-add-modal')) {
             if (window.ProductModel) window.ProductModel.loadShopifyXR();
 
             super.show(opener);
+          })
+          .catch((error) => {
+            console.error('Failed to load quick add product:', error);
           })
           .finally(() => {
             opener.removeAttribute('aria-disabled');

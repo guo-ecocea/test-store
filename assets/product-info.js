@@ -118,7 +118,10 @@ if (!customElements.get('product-info')) {
         this.abortController = new AbortController();
 
         fetch(requestUrl, { signal: this.abortController.signal })
-          .then((response) => response.text())
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+            return response.text();
+          })
           .then((responseText) => {
             this.pendingRequestUrl = null;
             const html = new DOMParser().parseFromString(responseText, 'text/html');
@@ -341,12 +344,17 @@ if (!customElements.get('product-info')) {
 
         this.querySelector('.quantity__rules-cart .loading__spinner').classList.remove('hidden');
         fetch(`${this.dataset.url}?variant=${currentVariantId}&section_id=${this.dataset.section}`)
-          .then((response) => response.text())
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+            return response.text();
+          })
           .then((responseText) => {
             const html = new DOMParser().parseFromString(responseText, 'text/html');
             this.updateQuantityRules(this.dataset.section, html);
           })
-          .catch((e) => console.error(e))
+          .catch((error) => {
+            console.error('Failed to fetch quantity rules:', error);
+          })
           .finally(() => this.querySelector('.quantity__rules-cart .loading__spinner').classList.add('hidden'));
       }
 

@@ -60,7 +60,10 @@ class FacetFiltersForm extends HTMLElement {
 
   static renderSectionFromFetch(url, event) {
     fetch(url)
-      .then((response) => response.text())
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+        return response.text();
+      })
       .then((responseText) => {
         const html = responseText;
         FacetFiltersForm.filterData = [...FacetFiltersForm.filterData, { html, url }];
@@ -68,6 +71,13 @@ class FacetFiltersForm extends HTMLElement {
         FacetFiltersForm.renderProductGridContainer(html);
         FacetFiltersForm.renderProductCount(html);
         if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
+      })
+      .catch((error) => {
+        console.error('Failed to fetch facet filter results:', error);
+        const loadingSpinners = document.querySelectorAll(
+          '.facets-container .loading__spinner, facet-filters-form .loading__spinner'
+        );
+        loadingSpinners.forEach((spinner) => spinner.classList.add('hidden'));
       });
   }
 

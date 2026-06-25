@@ -43,7 +43,12 @@ if (!customElements.get('product-form')) {
         config.body = formData;
 
         fetch(`${routes.cart_add_url}`, config)
-          .then((response) => response.json())
+          .then((response) => {
+            if (!response.ok && !response.headers.get('content-type')?.includes('json')) {
+              throw new Error(`HTTP error: ${response.status}`);
+            }
+            return response.json();
+          })
           .then((response) => {
             if (response.status) {
               publish(PUB_SUB_EVENTS.cartError, {
@@ -89,8 +94,9 @@ if (!customElements.get('product-form')) {
               this.cart.renderContents(response);
             }
           })
-          .catch((e) => {
-            console.error(e);
+          .catch((error) => {
+            console.error('Failed to add item to cart:', error);
+            this.handleErrorMessage(window.cartStrings?.error || 'An error occurred. Please try again.');
           })
           .finally(() => {
             this.submitButton.classList.remove('loading');

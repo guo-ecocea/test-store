@@ -758,7 +758,10 @@ class BulkModal extends HTMLElement {
       if (this.innerHTML.trim() === "") {
         const productUrl = this.dataset.url.split("?")[0];
         fetch(`${productUrl}?section_id=bulk-quick-order-list`)
-          .then((response) => response.text())
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+            return response.text();
+          })
           .then((responseText) => {
             const html = new DOMParser().parseFromString(
               responseText,
@@ -769,8 +772,8 @@ class BulkModal extends HTMLElement {
             ).parentNode;
             this.innerHTML = sourceQty.innerHTML;
           })
-          .catch((e) => {
-            console.error(e);
+          .catch((error) => {
+            console.error("Failed to load bulk quick order list:", error);
           });
       }
     };
@@ -1326,7 +1329,10 @@ class ProductRecommendations extends HTMLElement {
     fetch(
       `${this.dataset.url}&product_id=${productId}&section_id=${this.dataset.sectionId}`
     )
-      .then((response) => response.text())
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+        return response.text();
+      })
       .then((text) => {
         const html = document.createElement("div");
         html.innerHTML = text;
@@ -1347,8 +1353,8 @@ class ProductRecommendations extends HTMLElement {
           this.classList.add("product-recommendations--loaded");
         }
       })
-      .catch((e) => {
-        console.error(e);
+      .catch((error) => {
+        console.error("Failed to load product recommendations:", error);
       });
   }
 }

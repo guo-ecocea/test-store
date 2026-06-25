@@ -89,7 +89,10 @@ class CartItems extends HTMLElement {
   onCartUpdate() {
     if (this.tagName === 'CART-DRAWER-ITEMS') {
       fetch(`${routes.cart_url}?section_id=cart-drawer`)
-        .then((response) => response.text())
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+          return response.text();
+        })
         .then((responseText) => {
           const html = new DOMParser().parseFromString(responseText, 'text/html');
           const selectors = ['cart-drawer-items', '.cart-drawer__footer'];
@@ -101,19 +104,22 @@ class CartItems extends HTMLElement {
             }
           }
         })
-        .catch((e) => {
-          console.error(e);
+        .catch((error) => {
+          console.error('Failed to update cart drawer:', error);
         });
     } else {
       fetch(`${routes.cart_url}?section_id=main-cart-items`)
-        .then((response) => response.text())
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+          return response.text();
+        })
         .then((responseText) => {
           const html = new DOMParser().parseFromString(responseText, 'text/html');
           const sourceQty = html.querySelector('cart-items');
           this.innerHTML = sourceQty.innerHTML;
         })
-        .catch((e) => {
-          console.error(e);
+        .catch((error) => {
+          console.error('Failed to update cart items:', error);
         });
     }
   }
@@ -155,6 +161,7 @@ class CartItems extends HTMLElement {
 
     fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
       .then((response) => {
+        if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
         return response.text();
       })
       .then((state) => {
@@ -209,7 +216,8 @@ class CartItems extends HTMLElement {
 
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error('Failed to update cart quantity:', error);
         this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
         const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
         errors.textContent = window.cartStrings.error;
@@ -277,7 +285,13 @@ if (!customElements.get('cart-note')) {
           'input',
           debounce((event) => {
             const body = JSON.stringify({ note: event.target.value });
-            fetch(`${routes.cart_update_url}`, { ...fetchConfig(), ...{ body } });
+            fetch(`${routes.cart_update_url}`, { ...fetchConfig(), ...{ body } })
+              .then((response) => {
+                if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+              })
+              .catch((error) => {
+                console.error('Failed to save cart note:', error);
+              });
           }, ON_CHANGE_DEBOUNCE_TIMER)
         );
       }

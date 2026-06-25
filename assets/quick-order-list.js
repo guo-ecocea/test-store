@@ -179,7 +179,10 @@ if (!customElements.get('quick-order-list')) {
       refresh() {
         return new Promise((resolve, reject) => {
           fetch(`${this.getSectionsUrl()}?section_id=${this.sectionId}`)
-            .then((response) => response.text())
+            .then((response) => {
+              if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+              return response.text();
+            })
             .then((responseText) => {
               const html = new DOMParser().parseFromString(responseText, 'text/html');
               const sourceQty = html.querySelector(`#${this.quickOrderListId}`);
@@ -383,6 +386,7 @@ if (!customElements.get('quick-order-list')) {
 
         fetch(`${routes.cart_update_url}`, { ...fetchConfig(), ...{ body } })
           .then((response) => {
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
             return response.text();
           })
           .then((state) => {
@@ -390,7 +394,8 @@ if (!customElements.get('quick-order-list')) {
             this.renderSections(parsedState, ids);
             publish(PUB_SUB_EVENTS.cartUpdate, { source: this.quickOrderListId, cartData: parsedState });
           })
-          .catch(() => {
+          .catch((error) => {
+            console.error('Failed to update cart quantities:', error);
             this.setErrorMessage(window.cartStrings.error);
           })
           .finally(() => {

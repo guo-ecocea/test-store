@@ -22,7 +22,10 @@ if (!customElements.get('pickup-availability')) {
         const variantSectionUrl = `${rootUrl}variants/${variantId}/?section_id=pickup-availability`;
 
         fetch(variantSectionUrl)
-          .then((response) => response.text())
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+            return response.text();
+          })
           .then((text) => {
             const sectionInnerHTML = new DOMParser()
               .parseFromString(text, 'text/html')
