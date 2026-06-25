@@ -28,7 +28,7 @@ if (!customElements.get('quick-add-modal')) {
         fetch(opener.getAttribute('data-product-url'))
           .then((response) => response.text())
           .then((responseText) => {
-            const responseHTML = new DOMParser().parseFromString(responseText, 'text/html');
+            const responseHTML = parseSectionHTML(responseText);
             const productElement = responseHTML.querySelector('product-info');
 
             this.preprocessHTML(productElement);

@@ -24,9 +24,7 @@ if (!customElements.get('pickup-availability')) {
         fetch(variantSectionUrl)
           .then((response) => response.text())
           .then((text) => {
-            const sectionInnerHTML = new DOMParser()
-              .parseFromString(text, 'text/html')
-              .querySelector('.shopify-section');
+            const sectionInnerHTML = getSectionDOM(text);
             this.renderPreview(sectionInnerHTML);
           })
           .catch((e) => {

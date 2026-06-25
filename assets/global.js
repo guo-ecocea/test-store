@@ -760,10 +760,7 @@ class BulkModal extends HTMLElement {
         fetch(`${productUrl}?section_id=bulk-quick-order-list`)
           .then((response) => response.text())
           .then((responseText) => {
-            const html = new DOMParser().parseFromString(
-              responseText,
-              "text/html"
-            );
+            const html = parseSectionHTML(responseText);
             const sourceQty = html.querySelector(
               ".quick-order-list-container"
             ).parentNode;
@@ -1472,11 +1469,6 @@ class BulkAdd extends HTMLElement {
     }
   }
 
-  getSectionInnerHTML(html, selector) {
-    return new DOMParser()
-      .parseFromString(html, "text/html")
-      .querySelector(selector).innerHTML;
-  }
 }
 
 if (!customElements.get("bulk-add")) {

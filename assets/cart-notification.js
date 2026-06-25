@@ -37,7 +37,7 @@ class CartNotification extends HTMLElement {
   renderContents(parsedState) {
     this.cartItemKey = parsedState.key;
     this.getSectionsToRender().forEach((section) => {
-      document.getElementById(section.id).innerHTML = this.getSectionInnerHTML(
+      document.getElementById(section.id).innerHTML = getSectionInnerHTML(
         parsedState.sections[section.id],
         section.selector
       );
@@ -60,10 +60,6 @@ class CartNotification extends HTMLElement {
         id: 'cart-icon-bubble',
       },
     ];
-  }
-
-  getSectionInnerHTML(html, selector = '.shopify-section') {
-    return new DOMParser().parseFromString(html, 'text/html').querySelector(selector).innerHTML;
   }
 
   handleBodyClick(evt) {

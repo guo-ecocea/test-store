@@ -84,7 +84,7 @@ if (!customElements.get('quick-add-bulk')) {
           fetch(`${this.getSectionsUrl()}?section_id=${this.closest('.collection').dataset.id}`)
             .then((response) => response.text())
             .then((responseText) => {
-              const html = new DOMParser().parseFromString(responseText, 'text/html');
+              const html = parseSectionHTML(responseText);
               const sourceQty = html.querySelector(
                 `#quick-add-bulk-${this.dataset.id}-${this.closest('.collection').dataset.id}`
               );
@@ -177,7 +177,7 @@ if (!customElements.get('quick-add-bulk')) {
               ? sectionElement.querySelector(section.selector)
               : sectionElement;
           if (elementToReplace) {
-            elementToReplace.innerHTML = this.getSectionInnerHTML(
+            elementToReplace.innerHTML = getSectionInnerHTML(
               parsedState.sections[section.section],
               section.selector
             );

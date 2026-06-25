@@ -181,7 +181,7 @@ if (!customElements.get('quick-order-list')) {
           fetch(`${this.getSectionsUrl()}?section_id=${this.sectionId}`)
             .then((response) => response.text())
             .then((responseText) => {
-              const html = new DOMParser().parseFromString(responseText, 'text/html');
+              const html = parseSectionHTML(responseText);
               const sourceQty = html.querySelector(`#${this.quickOrderListId}`);
               if (sourceQty) {
                 this.innerHTML = sourceQty.innerHTML;
@@ -260,13 +260,13 @@ if (!customElements.get('quick-order-list')) {
           if (elementToReplace) {
             if (section.selector === `#${this.quickOrderListId} .js-contents` && this.ids.length > 0) {
               this.ids.flat().forEach((i) => {
-                elementToReplace.querySelector(`#Variant-${i}`).innerHTML = this.getSectionInnerHTML(
+                elementToReplace.querySelector(`#Variant-${i}`).innerHTML = getSectionInnerHTML(
                   parsedState.sections[section.section],
                   `#Variant-${i}`
                 );
               });
             } else {
-              elementToReplace.innerHTML = this.getSectionInnerHTML(
+              elementToReplace.innerHTML = getSectionInnerHTML(
                 parsedState.sections[section.section],
                 section.selector
               );

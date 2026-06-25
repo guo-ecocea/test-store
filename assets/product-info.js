@@ -121,7 +121,7 @@ if (!customElements.get('product-info')) {
           .then((response) => response.text())
           .then((responseText) => {
             this.pendingRequestUrl = null;
-            const html = new DOMParser().parseFromString(responseText, 'text/html');
+            const html = parseSectionHTML(responseText);
             callback(html);
           })
           .then(() => {
@@ -343,7 +343,7 @@ if (!customElements.get('product-info')) {
         fetch(`${this.dataset.url}?variant=${currentVariantId}&section_id=${this.dataset.section}`)
           .then((response) => response.text())
           .then((responseText) => {
-            const html = new DOMParser().parseFromString(responseText, 'text/html');
+            const html = parseSectionHTML(responseText);
             this.updateQuantityRules(this.dataset.section, html);
           })
           .catch((e) => console.error(e))
