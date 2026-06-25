@@ -112,7 +112,7 @@
     if (selectedVariant) {
       createPreorderTag(selectedVariant.id);
     } else {
-      console.log("No valid variant found or not a preorder.");
+      // No valid variant found or not a preorder — no action needed.
     }
   }
 
