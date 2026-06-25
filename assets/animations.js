@@ -100,3 +100,15 @@ if (Shopify.designMode) {
   document.addEventListener('shopify:section:load', (event) => initializeScrollAnimationTrigger(event.target, true));
   document.addEventListener('shopify:section:reorder', () => initializeScrollAnimationTrigger(document, true));
 }
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    onIntersection,
+    percentageSeen,
+    initializeScrollAnimationTrigger,
+    SCROLL_ANIMATION_TRIGGER_CLASSNAME,
+    SCROLL_ANIMATION_OFFSCREEN_CLASSNAME,
+    SCROLL_ZOOM_IN_TRIGGER_CLASSNAME,
+    SCROLL_ANIMATION_CANCEL_CLASSNAME,
+  };
+}

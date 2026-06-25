@@ -1,0 +1,14 @@
+{
+  "name": "test-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shopify Dawn theme",
+  "scripts": {
+    "test": "jest --coverage",
+    "test:watch": "jest --watch"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

@@ -21,3 +21,7 @@ function publish(eventName, data) {
     });
   }
 }
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { subscribe, publish, _getSubscribers: () => subscribers, _resetSubscribers: () => { subscribers = {}; } };
+}

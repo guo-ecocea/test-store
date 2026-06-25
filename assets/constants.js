@@ -7,3 +7,7 @@ const PUB_SUB_EVENTS = {
   variantChange: 'variant-change',
   cartError: 'cart-error',
 };
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { ON_CHANGE_DEBOUNCE_TIMER, PUB_SUB_EVENTS };
+}

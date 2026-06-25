@@ -1482,3 +1482,17 @@ class BulkAdd extends HTMLElement {
 if (!customElements.get("bulk-add")) {
   customElements.define("bulk-add", BulkAdd);
 }
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    SectionId,
+    HTMLUpdateUtility,
+    debounce,
+    throttle,
+    fetchConfig,
+    onKeyUpEscape,
+    getFocusableElements,
+    trapFocus,
+    removeTrapFocus,
+  };
+}
